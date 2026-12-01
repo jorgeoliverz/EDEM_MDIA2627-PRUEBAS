@@ -30,4 +30,4 @@ WHERE datname = current_database() AND application_name = 'terra-lab3-B';
 COMMIT;
 
 SELECT COUNT(*) AS pedidos_2002 FROM public.orders WHERE order_id = 2002;
-SELECT COUNT(*) AS lineas_2002 FROM public.order_items WHERE order_id = 2002;
+SELECT COUNT(*) AS pedidos_2002 FROM public.orders WHERE order_id = 2002;

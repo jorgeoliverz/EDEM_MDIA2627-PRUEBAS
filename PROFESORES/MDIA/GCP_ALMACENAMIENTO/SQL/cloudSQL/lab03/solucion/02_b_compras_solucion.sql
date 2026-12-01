@@ -55,6 +55,7 @@ FROM public.products
 WHERE product_id = 4;
 
 -- B14. Intenta restar dos unidades. El CHECK rechaza el stock de -1.
+
 UPDATE public.inventory
 SET stock = stock - 2
 WHERE product_id = 4;
