@@ -1,8 +1,8 @@
 -- Sustituye PROJECT_ID y ejecuta con ubicación EU.
-CREATE SCHEMA IF NOT EXISTS `PROJECT_ID.terra_taronja_raw`
+CREATE SCHEMA IF NOT EXISTS `edem-115.terra_taronja_raw`
 OPTIONS (location = 'EU', default_table_expiration_days = 2);
 
-CREATE TABLE IF NOT EXISTS `PROJECT_ID.terra_taronja_raw.customers` (
+CREATE TABLE IF NOT EXISTS `edem-115.terra_taronja_raw.customers` (
   customer_id INT64 NOT NULL,
   customer_type STRING NOT NULL,
   province STRING NOT NULL,
@@ -14,11 +14,11 @@ CREATE TABLE IF NOT EXISTS `PROJECT_ID.terra_taronja_raw.customers` (
 );
 
 -- Actualiza las tablas creadas con la versión anterior del lab.
-ALTER TABLE `PROJECT_ID.terra_taronja_raw.customers`
+ALTER TABLE `edem-115.terra_taronja_raw.customers`
 ADD COLUMN IF NOT EXISTS customer_name STRING,
 ADD COLUMN IF NOT EXISTS email STRING;
 
-CREATE TABLE IF NOT EXISTS `PROJECT_ID.terra_taronja_raw.orders` (
+CREATE TABLE IF NOT EXISTS `edem-115.terra_taronja_raw.orders` (
   order_id INT64 NOT NULL,
   order_date DATE NOT NULL,
   customer_id INT64 NOT NULL,
@@ -39,7 +39,7 @@ CREATE TABLE IF NOT EXISTS `PROJECT_ID.terra_taronja_raw.orders` (
   contribution_cents INT64 NOT NULL
 );
 
-CREATE TABLE IF NOT EXISTS `PROJECT_ID.terra_taronja_raw.order_items` (
+CREATE TABLE IF NOT EXISTS `edem-115.terra_taronja_raw.order_items` (
   order_id INT64 NOT NULL,
   line_number INT64 NOT NULL,
   product_id INT64 NOT NULL,
@@ -52,7 +52,7 @@ CREATE TABLE IF NOT EXISTS `PROJECT_ID.terra_taronja_raw.order_items` (
   refund_cents INT64 NOT NULL
 );
 
-CREATE TABLE IF NOT EXISTS `PROJECT_ID.terra_taronja_raw.products` (
+CREATE TABLE IF NOT EXISTS `edem-115.terra_taronja_raw.products` (
   product_id INT64 NOT NULL,
   product_name STRING NOT NULL,
   category STRING NOT NULL,
@@ -63,14 +63,14 @@ CREATE TABLE IF NOT EXISTS `PROJECT_ID.terra_taronja_raw.products` (
   catalog_since DATE NOT NULL
 );
 
-CREATE TABLE IF NOT EXISTS `PROJECT_ID.terra_taronja_raw.suppliers` (
+CREATE TABLE IF NOT EXISTS `edem-115.terra_taronja_raw.suppliers` (
   supplier_id INT64 NOT NULL,
   supplier_name STRING NOT NULL,
   origin_region STRING NOT NULL,
   province STRING NOT NULL
 );
 
-CREATE TABLE IF NOT EXISTS `PROJECT_ID.terra_taronja_raw.supplier_monthly` (
+CREATE TABLE IF NOT EXISTS `edem-115.terra_taronja_raw.supplier_monthly` (
   month_start DATE NOT NULL,
   product_id INT64 NOT NULL,
   supplier_id INT64 NOT NULL,
@@ -83,7 +83,7 @@ CREATE TABLE IF NOT EXISTS `PROJECT_ID.terra_taronja_raw.supplier_monthly` (
   stockout_days INT64 NOT NULL
 );
 
-CREATE TABLE IF NOT EXISTS `PROJECT_ID.terra_taronja_raw.territory_monthly` (
+CREATE TABLE IF NOT EXISTS `edem-115.terra_taronja_raw.territory_monthly` (
   month_start DATE NOT NULL,
   province STRING NOT NULL,
   region STRING NOT NULL,
